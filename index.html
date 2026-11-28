@@ -138,7 +138,8 @@
   .ah-va-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-body); }
   .ah-va-list li { display: flex; flex-wrap: wrap; gap: 2px var(--cds-gap-md); align-items: baseline; }
   .ah-va-list b { font-weight: var(--cds-font-weight-medium); }
-  .ah-va-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; user-select: all; }
+  .ah-va-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; user-select: all; cursor: pointer; border-bottom: 1px dashed currentColor; -webkit-tap-highlight-color: transparent; }
+  .ah-va-hint { display: block; font-size: .85em; opacity: .75; }
   .ah-va-due { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .ah-va-bal { font-weight: var(--cds-font-weight-medium); color: var(--color-bad); }
   .ah-live { background: var(--color-panel); border: 1px solid var(--color-ok); border-left-width: 5px; border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
@@ -179,7 +180,7 @@
   </div>
 
   <div id="va-banner" class="ah-va" role="alert" hidden></div>
-  <script type="application/json" id="va-data">[{"brand":"Sleepe","amount":1665000,"bank":"BCA","va":"2668 8001 3622 0388","cash":491238,"checked":"2026-11-28 21:55","due":"2026-11-29 20:52"}]</script>
+  <script type="application/json" id="va-data">[{"brand":"Sleepe","amount":1665000,"bank":"BCA","va":"2668800136220388","cash":491238,"checked":"2026-11-28 21:55","due":"2026-11-29 20:52"}]</script>
 
   <div id="live-banner" class="ah-live" role="status" hidden></div>
   <script type="application/json" id="live-data">[]</script>
@@ -424,13 +425,29 @@
       var b = document.createElement('b'); b.textContent = x.brand;
       var amt = document.createElement('span'); amt.textContent = 'Transfer Rp' + idr.format(x.amount) + ' (sudah termasuk PPN 11%)';
       var va = document.createElement('span'); va.append((x.bank || 'BCA') + ' VA ');
-      var n = document.createElement('span'); n.className = 'ah-va-num'; n.textContent = x.va; va.append(n);
+      var code = String(x.va).replace(/\s+/g, '');
+      var n = document.createElement('span'); n.className = 'ah-va-num'; n.textContent = code; n.setAttribute('role', 'button'); n.setAttribute('tabindex', '0'); n.title = 'Sentuh untuk menyalin';
+      var hint = document.createElement('span'); hint.className = 'ah-va-hint'; hint.textContent = 'Sentuh nomor VA untuk menyalin';
+      var copyCode = function () {
+        var done = function (ok) { hint.textContent = ok ? '✓ Nomor VA tersalin' : 'Gagal menyalin, tekan lama nomor VA lalu salin'; setTimeout(function () { hint.textContent = 'Sentuh nomor VA untuk menyalin'; }, 2500); };
+        var fallback = function () {
+          try {
+            var ta = document.createElement('textarea'); ta.value = code; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, code.length);
+            var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+          } catch (e) { done(false); }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(function () { done(true); }, fallback); } else { fallback(); }
+      };
+      n.addEventListener('click', copyCode);
+      n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyCode(); } });
+      va.append(n);
       var bal = null;
       if (x.cash != null) {
         bal = document.createElement('span'); bal.className = 'ah-va-bal';
         bal.textContent = 'Saldo sisa Rp' + idr.format(x.cash) + (x.checked ? ' (dicek ' + x.checked.slice(11, 16).replace(':', '.') + ' WIB)' : '');
       }
-      li.append(b); if (bal) li.append(bal); li.append(amt, va);
+      li.append(b); if (bal) li.append(bal); li.append(amt, va, hint);
       if (x.due) {
         var d = x.due, due = document.createElement('span'); due.className = 'ah-va-due';
         due.textContent = 'batas sekitar ' + Number(d.slice(8, 10)) + ' ' + MON[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(11, 16).replace(':', '.') + ' WIB';
