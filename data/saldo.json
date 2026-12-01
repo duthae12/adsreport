@@ -18,14 +18,14 @@
   "cash": 22871620,
   "total": 25387498,
   "credit": 0,
-  "cycle_spend": 34732667,
+  "cycle_spend": 37083474,
   "threshold": 209623956,
   "payment": "GMV Pay (aktif, utama)",
   "last_tx_status": "Success",
   "last_tx_amount": 207843918,
   "last_tx_type": "Bill payment",
   "last_tx_time": "2026-12-01 05:40",
-  "checked_at": "2026-12-01 19:37"
+  "checked_at": "2026-12-01 00:01"
  },
  {
   "brand": "Sleepe",
