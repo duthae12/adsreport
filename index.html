@@ -150,10 +150,13 @@
   .ah-live-list b { font-weight: var(--cds-font-weight-medium); }
   .ah-live-meta { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .ah-live-roi { font-weight: var(--cds-font-weight-medium); color: var(--color-ok); }
+  .ah-live-st { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-ok); color: var(--color-ok); }
+  .ah-live-done { background: color-mix(in srgb, var(--color-warn) 18%, transparent); border-radius: var(--cds-radius); padding: 3px 8px; margin: 0 -8px; }
+  .ah-live-done .ah-live-st { border-color: var(--color-warn); color: var(--color-fg); background: color-mix(in srgb, var(--color-warn) 35%, transparent); }
 </style>
 
 <div class="ah">
-  <p class="ah-updated">Terakhir diupdate: <b>2 Des 2026, 23.45 WIB</b> <span>· data 1 Des final; 2 Des sementara (diambil 23.40 WIB, hari belum selesai)</span></p>
+  <p class="ah-updated">Terakhir diupdate: <b>3 Des 2026, 00.20 WIB</b> <span>· data 2 Des final; 3 Des belum ada data (baru lewat tengah malam)</span></p>
   <div class="ah-head">
     <div>
       <h1 class="ah-title">Ads harian Snuru · Vablo · Sleepe</h1>
@@ -190,21 +193,29 @@
       var box = document.getElementById('live-banner'), src = document.getElementById('live-data');
       if (!box || !src) return;
       var list = JSON.parse(src.textContent || '[]');
-      if (!Array.isArray(list) || !list.length) { box.hidden = true; return; }
+      if (!Array.isArray(list)) list = [];
+      // hanya live yang jalan HARI INI (WIB); otomatis hilang di hari berikutnya
+      var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+      list = list.filter(function (x) { return x && x.since && String(x.since).slice(0, 10) === today; });
+      if (!list.length) { box.hidden = true; return; }
       var idr = new Intl.NumberFormat('id-ID');
+      var hm = function (s) { return String(s).slice(11, 16).replace(':', '.'); };
       var title = document.createElement('p'); title.className = 'ah-live-title';
-      title.textContent = '\u25CF Live affiliate aktif \u00B7 performa hari ini';
+      title.textContent = '\u25CF Live hari ini';
       var ul = document.createElement('ul'); ul.className = 'ah-live-list';
+      list.sort(function (a, b) { return String(b.since).localeCompare(String(a.since)); });
       list.forEach(function (x) {
-        var li = document.createElement('li');
-        var b = document.createElement('b'); b.textContent = x.brand + ' \u00B7 ' + x.affiliate;
-        var cost = document.createElement('span'); cost.textContent = 'Biaya Rp' + idr.format(x.cost);
-        var ord = document.createElement('span'); ord.textContent = idr.format(x.orders) + ' pesanan';
-        var gmv = document.createElement('span'); gmv.textContent = 'GMV Rp' + idr.format(x.gmv);
-        var roi = document.createElement('span'); roi.className = 'ah-live-roi'; roi.textContent = 'ROI ' + Number(x.roi).toFixed(2).replace('.', ',');
+        var done = x.status === 'selesai';
+        var li = document.createElement('li'); if (done) li.className = 'ah-live-done';
+        var b = document.createElement('b'); b.textContent = x.brand + ' \u00B7 ' + x.host;
+        var st = document.createElement('span'); st.className = 'ah-live-st'; st.textContent = done ? 'Sudah selesai' : 'Sedang live';
+        var cost = document.createElement('span'); cost.textContent = 'Biaya Rp' + idr.format(x.cost || 0);
+        var ord = document.createElement('span'); ord.textContent = idr.format(x.orders || 0) + ' pesanan';
+        var gmv = document.createElement('span'); gmv.textContent = 'GMV Rp' + idr.format(x.gmv || 0);
+        var roi = document.createElement('span'); roi.className = 'ah-live-roi'; roi.textContent = 'ROI ' + Number(x.roi || 0).toFixed(2).replace('.', ',');
         var meta = document.createElement('span'); meta.className = 'ah-live-meta';
-        meta.textContent = 'live sejak ' + x.since.slice(11, 16).replace(':', '.') + ' WIB \u00B7 dicek ' + x.checked.slice(11, 16).replace(':', '.') + ' WIB';
-        li.append(b, cost, ord, gmv, roi, meta);
+        meta.textContent = 'mulai ' + hm(x.since) + ' WIB' + (x.until ? ' \u00B7 selesai ' + hm(x.until) + ' WIB' : '') + (x.checked ? ' \u00B7 dicek ' + hm(x.checked) + ' WIB' : '');
+        li.append(b, st, cost, ord, gmv, roi, meta);
         ul.append(li);
       });
       box.replaceChildren(title, ul);
