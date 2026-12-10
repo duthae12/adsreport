@@ -488,7 +488,7 @@ const root = document.getElementById('dash-root');
           cycle_spend: s.cycle_spend == null ? null : Number(s.cycle_spend),
           threshold: s.threshold == null ? null : Number(s.threshold),
           payment: s.payment,
-          last_tx: s.last_tx_status + ' · ' + s.last_tx_type + ' Rp' + Number(s.last_tx_amount).toLocaleString('id-ID') + ' · ' + s.last_tx_time,
+          last_tx: s.last_tx_status ? s.last_tx_status + ' · ' + s.last_tx_type + ' Rp' + Number(s.last_tx_amount).toLocaleString('id-ID') + ' · ' + s.last_tx_time : '—',
           checked_at: s.checked_at
         };
       });
