@@ -11,7 +11,7 @@
     "last_tx_amount": 99206,
     "last_tx_type": "Bill payment",
     "last_tx_time": "2026-12-11 17:55",
-    "checked_at": "2026-12-11 ~18.00"
+    "checked_at": "2026-12-11 22.50"
   },
   {
     "brand": "Vablo",
@@ -25,7 +25,7 @@
     "last_tx_amount": 44352,
     "last_tx_type": "Ad credit",
     "last_tx_time": "2026-12-10 15:02",
-    "checked_at": "2026-12-11 ~18.00"
+    "checked_at": "2026-12-11 22.50"
   },
   {
     "brand": "Sleepe",
@@ -39,6 +39,6 @@
     "last_tx_amount": 78906,
     "last_tx_type": "Ad credit",
     "last_tx_time": "2026-12-10 03:38",
-    "checked_at": "2026-12-11 ~18.00"
+    "checked_at": "2026-12-11 22.50"
   }
 ]
