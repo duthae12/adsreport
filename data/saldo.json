@@ -1,36 +1,36 @@
 [
   {
     "brand": "Snuru",
-    "cash": 1463750,
-    "total": 1624762,
+    "cash": 1374375,
+    "total": 1525556,
     "credit": 0,
-    "cycle_spend": 82118,
+    "cycle_spend": 9064,
     "threshold": 89375,
     "payment": "GMV Pay (aktif, utama)",
     "last_tx_status": "Done",
-    "last_tx_amount": 99207,
+    "last_tx_amount": 99206,
     "last_tx_type": "Bill payment",
-    "last_tx_time": "2026-12-23 00:12",
-    "checked_at": "23 Des 21.00"
+    "last_tx_time": "2026-12-24 05:28",
+    "checked_at": "24 Des 00.00"
   },
   {
     "brand": "Vablo",
     "cash": 0,
     "total": 0,
     "credit": 0,
-    "cycle_spend": 111071280,
+    "cycle_spend": 111583433,
     "threshold": 209623956,
     "payment": "GMV Pay (aktif, utama)",
     "last_tx_status": "Issued",
     "last_tx_amount": 10871,
     "last_tx_type": "Ad credit",
     "last_tx_time": "2026-12-21 12:27",
-    "checked_at": "23 Des 21.00"
+    "checked_at": "24 Des 00.00"
   },
   {
     "brand": "Sleepe",
-    "cash": 1255639,
-    "total": 1393759,
+    "cash": 1248054,
+    "total": 1385340,
     "credit": 0,
     "cycle_spend": null,
     "threshold": null,
@@ -39,6 +39,6 @@
     "last_tx_amount": 28806,
     "last_tx_type": "Ad credit (ROI Protection)",
     "last_tx_time": "2026-12-21 18:49",
-    "checked_at": "23 Des 21.00"
+    "checked_at": "24 Des 00.00"
   }
 ]
