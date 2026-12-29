@@ -4,33 +4,33 @@
     "cash": 927500,
     "total": 1029525,
     "credit": 0,
-    "cycle_spend": 8135,
+    "cycle_spend": 18743,
     "threshold": 89375,
     "payment": "GMV Pay (aktif, utama)",
     "last_tx_status": "Done",
     "last_tx_amount": 99206,
     "last_tx_type": "Bill payment",
     "last_tx_time": "2026-12-29 05:26",
-    "checked_at": "29 Des 09.05"
+    "checked_at": "29 Des 12.04"
   },
   {
     "brand": "Vablo",
-    "cash": 200566191,
-    "total": 222628447,
-    "credit": 413758,
-    "cycle_spend": 3739349,
+    "cash": 136550145,
+    "total": 151570661,
+    "credit": 314493,
+    "cycle_spend": 1208457,
     "threshold": 4829260,
     "payment": "GMV Pay (utama)",
     "last_tx_status": "Success",
     "last_tx_amount": 265119,
     "last_tx_type": "Bill payment",
     "last_tx_time": "2026-12-29 01:46",
-    "checked_at": "29 Des 09.05"
+    "checked_at": "29 Des 12.04"
   },
   {
     "brand": "Sleepe",
-    "cash": 464454,
-    "total": 515544,
+    "cash": 450128,
+    "total": 499642,
     "credit": 0,
     "cycle_spend": null,
     "threshold": null,
@@ -39,6 +39,6 @@
     "last_tx_amount": 4944,
     "last_tx_type": "Ad credit",
     "last_tx_time": "2026-12-25 05:26",
-    "checked_at": "29 Des 09.05"
+    "checked_at": "29 Des 12.04"
   }
 ]
